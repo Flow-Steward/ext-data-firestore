@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.17 - 2026-12-02
+
+- Update the Google Enterprise Certificate Proxy to v0.3.26.
+- Rebuild the Linux AMD64 and ARM64 native payloads.
+
 ## 1.0.16 - 2026-11-26
 
 - Refresh the pinned Go module graph used to build the Firestore adapter.
