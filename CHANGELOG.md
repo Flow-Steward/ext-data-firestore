@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.18 - 2026-12-04
+
+- Update the pinned Toolbox source to v1.19.0 and refresh the reviewed Go module lock.
+- Update Google GAX to v2.27.1 and OpenTelemetry API modules to v1.48.0.
+
 ## 1.0.17 - 2026-12-02
 
 - Update the Google Enterprise Certificate Proxy to v0.3.26.
