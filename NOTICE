@@ -2,8 +2,8 @@ Flow Steward Firestore extension
 Copyright 2026 Flow Steward contributors
 Licensed under Apache License 2.0. See LICENSE.
 
-Native adapter dependency versions are pinned by Google MCP Toolbox v1.18.0,
-commit 24762d91babd43d91afc3daeeece1cb446266c54 (Apache-2.0).
+Native adapter dependency versions are pinned by Google MCP Toolbox v1.19.0,
+commit e396fc7d4787ac3aaa9b369764d91e4f9241ba9e (Apache-2.0).
 The native adapter is an independently authored replacement for the upstream
 Firestore runtime surface, using the official Google Cloud Firestore v1 client
 and protobuf types under that dependency lock. It does not include Firebase

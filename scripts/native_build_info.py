@@ -96,15 +96,15 @@ def verify_security(root: Path, target: str, provenance: dict) -> None:
     expected = {"path": f"bin/{target}/toolbox", "go_version": version, "modules": modules, "build_info": raw}
     if any(entry.get(key) != value for key, value in expected.items()):
         raise ValueError("native build information does not match provenance")
-    if provenance.get("commit") != "24762d91babd43d91afc3daeeece1cb446266c54":
+    if provenance.get("commit") != "e396fc7d4787ac3aaa9b369764d91e4f9241ba9e":
         raise ValueError("native source commit does not match the reviewed baseline")
     if provenance.get("go_image") != "golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0":
         raise ValueError("native build image does not match the reviewed baseline")
-    if (provenance.get("source"), provenance.get("upstream_tag"), provenance.get("upstream_commit")) != ("https://github.com/googleapis/mcp-toolbox", "v1.18.0", "24762d91babd43d91afc3daeeece1cb446266c54"):
+    if (provenance.get("source"), provenance.get("upstream_tag"), provenance.get("upstream_commit")) != ("https://github.com/googleapis/mcp-toolbox", "v1.19.0", "e396fc7d4787ac3aaa9b369764d91e4f9241ba9e"):
         raise ValueError("native upstream source identity does not match the reviewed baseline")
     profile = provenance.get("approved_profiles", {})
     profile_path = root / "scripts/patches/0000-approved-prebuilt-profiles.patch"
-    profile_digest = "633a8c494bc01b2f9b8da00306246927b6b89d2ce78bf288269e53e8a60e5f84"
+    profile_digest = "2b6d8c0287eaef32fe1af60751b8afbbe25c52ba45d565aa851ef229c8999ec9"
     if profile != {"patch": "scripts/patches/0000-approved-prebuilt-profiles.patch", "sha256": profile_digest} or not profile_path.is_file() or profile_path.is_symlink() or hashlib.sha256(profile_path.read_bytes()).hexdigest() != profile_digest:
         raise ValueError("native approved profile baseline is missing or changed")
     if provenance.get("go_image_role") != "bootstrap":
@@ -127,7 +127,7 @@ def verify_security(root: Path, target: str, provenance: dict) -> None:
     if not selected_path.is_file() or selected_path.is_symlink() or json.loads(selected_path.read_text()) != selected:
         raise ValueError("native selected compiler metadata is missing or changed")
     baseline = provenance.get("security_baseline", {})
-    digest = "61918105160523581e6cbee19dfd9bd2adc8a0278916bd1fd9efe566a21941f5"
+    digest = "23b5b35d8a1377aa894c24cb07d084534422fdb4494f0763e436956f1f3a2add"
     if baseline != {"patch": "scripts/patches/0000-security-baseline.patch", "sha256": digest}:
         raise ValueError("native dependency baseline does not match provenance")
     path = root / baseline["patch"]
