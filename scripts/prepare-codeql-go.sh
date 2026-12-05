@@ -20,6 +20,6 @@ for module_file in go.mod go.sum; do
 done
 git apply --directory=native scripts/patches/0000-security-baseline.patch
 printf '%s\n' \
-  '1c1e7c810bed89db694987ac6d89d007cef5c75c99a9898dbc1a506e74f8307c  native/go.mod' \
-  '4f8b17e44c02221f74e1b7286dd4ef752de27a993b2cbd70c559589030315e74  native/go.sum' \
+  'fb078f33ee0692b511ed89a7ca6d758bf0d79ffb5c9fe4e387269a445d1926c0  native/go.mod' \
+  '28de9c975c8b127623b2d92b9e23152ab00c084c8da446e36efdbf9d45655c29  native/go.sum' \
   | sha256sum -c -

@@ -127,7 +127,7 @@ def verify_security(root: Path, target: str, provenance: dict) -> None:
     if not selected_path.is_file() or selected_path.is_symlink() or json.loads(selected_path.read_text()) != selected:
         raise ValueError("native selected compiler metadata is missing or changed")
     baseline = provenance.get("security_baseline", {})
-    digest = "23b5b35d8a1377aa894c24cb07d084534422fdb4494f0763e436956f1f3a2add"
+    digest = "0b4dd2ddf0eec102068dd53d9c880c2d67fb3d5470f654bc583b0ea71de2bd6a"
     if baseline != {"patch": "scripts/patches/0000-security-baseline.patch", "sha256": digest}:
         raise ValueError("native dependency baseline does not match provenance")
     path = root / baseline["patch"]
