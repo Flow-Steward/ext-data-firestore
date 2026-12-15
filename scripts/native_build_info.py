@@ -68,7 +68,7 @@ def record(root: Path) -> None:
 def check_security_floor(version: str, modules: dict[str, str], raw: str) -> None:
     """Accept only the reviewed compiler and effective selected dependency versions."""
     import re
-    if version != "go1.27.4":
+    if version != "go1.27.5":
         raise ValueError(f"native compiler is outside the reviewed security baseline: {version}")
     floors = json.loads((Path(__file__).resolve().parent / "security-floor.json").read_text())["modules"]
     previous = None
@@ -96,11 +96,11 @@ def verify_security(root: Path, target: str, provenance: dict) -> None:
     expected = {"path": f"bin/{target}/toolbox", "go_version": version, "modules": modules, "build_info": raw}
     if any(entry.get(key) != value for key, value in expected.items()):
         raise ValueError("native build information does not match provenance")
-    if provenance.get("commit") != "e396fc7d4787ac3aaa9b369764d91e4f9241ba9e":
+    if provenance.get("commit") != "a06773c5df4df550eec0bc52e43f3d336a70c5b5":
         raise ValueError("native source commit does not match the reviewed baseline")
     if provenance.get("go_image") != "golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0":
         raise ValueError("native build image does not match the reviewed baseline")
-    if (provenance.get("source"), provenance.get("upstream_tag"), provenance.get("upstream_commit")) != ("https://github.com/googleapis/mcp-toolbox", "v1.19.0", "e396fc7d4787ac3aaa9b369764d91e4f9241ba9e"):
+    if (provenance.get("source"), provenance.get("upstream_tag"), provenance.get("upstream_commit")) != ("https://github.com/googleapis/mcp-toolbox", "v1.20.0", "a06773c5df4df550eec0bc52e43f3d336a70c5b5"):
         raise ValueError("native upstream source identity does not match the reviewed baseline")
     profile = provenance.get("approved_profiles", {})
     profile_path = root / "scripts/patches/0000-approved-prebuilt-profiles.patch"
@@ -113,8 +113,8 @@ def verify_security(root: Path, target: str, provenance: dict) -> None:
     helper_path = root / "scripts/install-go-toolchain.sh"
     sources_path = root / "scripts/go-toolchain-sources.json"
     selected_path = root / "scripts/go-toolchain-selected.json"
-    helper_sha = "a12d9761e28980bf808a29e2898dcb9511391c1b70c06014ad49cbadfc8733c6"
-    sources_sha = "5008b838d6855cb0d67f3100ce18a4335be04ad3b36012fcc95036e998da997e"
+    helper_sha = "bd462cc85fcdf30151038e5435af696b3e18a3698dfc3ac3bf8f7315f5c15f72"
+    sources_sha = "68f9ba78ea8b6eb9cbd64df0ea122cac80c04fda9da1ddf7657d0bcf9ba25314"
     if install.get("helper_path") != "scripts/install-go-toolchain.sh" or install.get("helper_sha256") != helper_sha or not helper_path.is_file() or helper_path.is_symlink() or hashlib.sha256(helper_path.read_bytes()).hexdigest() != helper_sha:
         raise ValueError("native compiler installer is missing or changed")
     if not sources_path.is_file() or sources_path.is_symlink() or hashlib.sha256(sources_path.read_bytes()).hexdigest() != sources_sha:
@@ -122,12 +122,12 @@ def verify_security(root: Path, target: str, provenance: dict) -> None:
     sources = json.loads(sources_path.read_text())
     selected = install.get("selected_sdk", {})
     archive = sources.get("archives", {}).get(selected.get("host_arch"), {})
-    if install.get("sources") != sources or selected.get("version") != "go1.27.4" or sources.get("version") != "go1.27.4" or not archive or selected.get("url") != archive.get("url") or selected.get("sha256") != archive.get("sha256") or set(selected) != {"version", "host_arch", "url", "sha256"}:
+    if install.get("sources") != sources or selected.get("version") != "go1.27.5" or sources.get("version") != "go1.27.5" or not archive or selected.get("url") != archive.get("url") or selected.get("sha256") != archive.get("sha256") or set(selected) != {"version", "host_arch", "url", "sha256"}:
         raise ValueError("native selected compiler SDK does not match official sources")
     if not selected_path.is_file() or selected_path.is_symlink() or json.loads(selected_path.read_text()) != selected:
         raise ValueError("native selected compiler metadata is missing or changed")
     baseline = provenance.get("security_baseline", {})
-    digest = "0b4dd2ddf0eec102068dd53d9c880c2d67fb3d5470f654bc583b0ea71de2bd6a"
+    digest = "5a2b03ff6c5eb49686d2d8d549710c62e8aeaad052c9120467aabc6592ce3c3a"
     if baseline != {"patch": "scripts/patches/0000-security-baseline.patch", "sha256": digest}:
         raise ValueError("native dependency baseline does not match provenance")
     path = root / baseline["patch"]
