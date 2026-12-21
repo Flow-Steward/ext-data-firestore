@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.22
+
+- Build from MCP Toolbox v1.21.0 and preserve the reviewed connector patches and approved profiles.
+
 ## 1.0.21
 
 - Update the reviewed Go module lock for `cloud.google.com/go/auth` v0.24.8, `cloud.google.com/go/firestore` v1.30.0, `cloud.google.com/go/longrunning` v1.6.0, `golang.org/x/crypto` v0.62.0.
